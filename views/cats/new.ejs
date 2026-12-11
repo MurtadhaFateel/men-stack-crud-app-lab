@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Cat</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>Add a Cat</h1>
+
+    <form action="/cats" method="post">
+        <!-- Name -->
+        <label for="name">Cat Name:</label>
+        <input type="text" name="name" id="name" required>
+        
+        <!-- Image -->
+        <label for="image">Image URL:</label>
+        <input type="url" name="image" id="image" required>
+        
+        <!-- Description -->
+        <div>
+            <label for="description">Description:</label>
+            <textarea name="description" id="description" rows="4"></textarea>
+        </div>
+        
+        <!-- Add Button -->
+        <button type="submit">Add Cat</button>
+    </form>
+</body>
+</html>
