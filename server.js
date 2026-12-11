@@ -8,6 +8,8 @@ app.use(express.urlencoded({ extended: false}))
 //CSS
 app.use(express.static('public'))
 
+const cats = []
+
 app.get('/', (req, res) => {
     res.render('home.ejs')
 })
@@ -17,10 +19,18 @@ app.get('/cats/new', (req, res) => {
     res.render('cats/new.ejs')
 })
 
-//Post - Add Cat page
+//Create Route - Post - Add Cat page
 app.post('/cats', (req, res) => {
-    console.log(req.body)
-    res.send(req.body)
+    cats.push(req.body)
+    console.log(cats)
+    res.redirect('/cats')
+})
+
+//Index Route - Get - All Cats page
+app.get('/cats', (req, res) => {
+    res.render('cats/index.ejs', {
+        cats: cats
+    })
 })
 
 app.listen(3000, () => {

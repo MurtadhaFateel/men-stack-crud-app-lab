@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Cats</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>All Cats</h1>
+
+    <% if(cats.length === 0) { %>
+        <p>No cats added yet.</p>
+    <% } %>
+
+    <div class="cat-grid">
+        <% cats.forEach((cat) => { %>
+            <article class="cat-grid">
+                <h2><%= cat.name %></h2> 
+                <img src="<%= cat.image %>" alt="<%= cat.name %>">
+                <textarea><%= cat.description %></textarea>
+            </article>
+        <% }) %>
+    </div>
+</body>
+</html>
