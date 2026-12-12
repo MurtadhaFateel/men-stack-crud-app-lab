@@ -51,11 +51,12 @@ app.get('/cats', async (req, res) => {
     console.log(allCats)
 
     res.render('cats/index.ejs', {
+        //*****/
         cats: allCats
     })
 })
 
-// Show Route - 
+// Show Route 
 app.get('/cats/:catId', async (req, res) => {
     const foundCat = await Cat.findById(req.params.catId)
     console.log('foundCat:', foundCat)
@@ -69,6 +70,21 @@ app.delete('/cats/:catId', async (req, res) => {
     const catId = req.params.catId
     await Cat.findByIdAndDelete(catId)
     res.redirect('/cats')
+})
+
+//Edit Route
+app.get('/cats/:catId/edit', async (req, res) => {
+    const foundCat = await Cat.findById(req.params.catId)
+    res.render('cats/edit.ejs', {
+        cat: foundCat
+    }) 
+})
+
+//Update Route 
+app.put('/cats/:catId', async (req, res) => {
+    await Cat.findByIdAndUpdate(req.params.catId, req.body)
+    //*****/
+    res.redirect(`/cats/${req.params.catId}`)
 })
 
 app.listen(3000, () => {
