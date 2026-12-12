@@ -14,5 +14,9 @@
 
     <img class="cat-photo" src="<%= cat.image %>" alt="<%= cat.name %>">
     <p><%= cat.description %></p>
+
+    <form action="/cats/<%= cat._id %>?_method=DELETE" method="POST">
+        <button class="delete-button">Delete Cat</button> 
+    </form>
 </body>
 </html>

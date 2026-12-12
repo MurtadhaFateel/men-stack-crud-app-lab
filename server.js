@@ -4,6 +4,8 @@ const dotenv = require('dotenv')
 dotenv.config()
 const mongoose = require('mongoose')
 const morgan = require('morgan')
+//Method Override import
+const methodOverride = require('method-override')
 const app = express()
 
 //Import DB model
@@ -21,6 +23,8 @@ mongoose.connection.on('connected', () => {
 app.use(morgan('dev'))
 //Middleware
 app.use(express.urlencoded({ extended: false}))
+//Method Override
+app.use(methodOverride('_method'))
 //CSS from Public folder
 app.use(express.static('public'))
 
@@ -58,6 +62,13 @@ app.get('/cats/:catId', async (req, res) => {
     res.render('cats/show.ejs', {
         cat: foundCat
     })
+})
+
+//Delete Route 
+app.delete('/cats/:catId', async (req, res) => {
+    const catId = req.params.catId
+    await Cat.findByIdAndDelete(catId)
+    res.redirect('/cats')
 })
 
 app.listen(3000, () => {
