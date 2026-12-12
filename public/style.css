@@ -67,3 +67,10 @@ button {
   height: 150px;
   object-fit: cover;
 }
+
+.cat-photo {
+  width: 500px;
+  height: 600px;
+  object-fit: cover;
+}
+

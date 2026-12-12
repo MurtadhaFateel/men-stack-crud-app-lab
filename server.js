@@ -24,8 +24,6 @@ app.use(express.urlencoded({ extended: false}))
 //CSS from Public folder
 app.use(express.static('public'))
 
-const cats = []
-
 app.get('/', (req, res) => {
     res.render('home.ejs')
 })
@@ -36,16 +34,29 @@ app.get('/cats/new', (req, res) => {
 })
 
 //Create Route - Post - Add Cat page
-app.post('/cats', (req, res) => {
-    cats.push(req.body)
-    console.log(cats)
+app.post('/cats', async (req, res) => {
+    const createCat = await Cat.create(req.body)
+    console.log(createCat)
     res.redirect('/cats')
 })
 
 //Index Route - Get - All Cats page
-app.get('/cats', (req, res) => {
+app.get('/cats', async (req, res) => {
+    //Find all Cat docs
+    const allCats = await Cat.find({})
+    console.log(allCats)
+
     res.render('cats/index.ejs', {
-        cats: cats
+        cats: allCats
+    })
+})
+
+// Show Route - 
+app.get('/cats/:catId', async (req, res) => {
+    const foundCat = await Cat.findById(req.params.catId)
+    console.log('foundCat:', foundCat)
+    res.render('cats/show.ejs', {
+        cat: foundCat
     })
 })
 

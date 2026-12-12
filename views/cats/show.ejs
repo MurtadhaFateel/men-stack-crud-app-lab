@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= cat.name %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1><%= cat.name %></h1>
+    <a href="/cats">Back to All Cats 🐈</a>
+    <br><br>
+
+    <img class="cat-photo" src="<%= cat.image %>" alt="<%= cat.name %>">
+    <p><%= cat.description %></p>
+</body>
+</html>

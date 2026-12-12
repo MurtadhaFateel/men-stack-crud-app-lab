@@ -8,7 +8,7 @@
 </head>
 <body>
     <%- include('../partials/nav.ejs') %>
-    <h1>All Cats</h1>
+    <h1>All Cats 😸</h1>
 
     <% if(cats.length === 0) { %>
         <p>No cats added yet.</p>
@@ -16,11 +16,17 @@
 
     <div class="cat-grid">
         <% cats.forEach((cat) => { %>
-            <article class="cat-grid">
-                <h2><%= cat.name %></h2> 
-                <img src="<%= cat.image %>" alt="<%= cat.name %>">
-                <textarea><%= cat.description %></textarea>
-            </article>
+            <a href="/cats/<%= cat._id %>">
+                <article class="cat-grid">
+                    <h2>
+                        <a href="/cats/<%= cat._id %>"><%= cat.name %></a>
+                    </h2> 
+                    <a href="/cats/<%= cat._id %>">
+                        <img src="<%= cat.image %>" alt="<%= cat.name %>">
+                    </a>
+                    <p><%= cat.description %></p>
+                </article>
+            </a>
         <% }) %>
     </div>
 </body>

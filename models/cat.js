@@ -3,9 +3,9 @@ const mongoose = require('mongoose')
 
 //DBA structure
 const catSchema = new mongoose.Schema({
-    name: String,
+    name: { type: String, required: true },
     image: String,
-    description: String,
+    description: { type: String, required: true },
 }, {timestamps: true})
 
 //Model
